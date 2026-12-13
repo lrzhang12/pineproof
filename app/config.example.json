@@ -1,0 +1,20 @@
+{
+  "api": {
+    "base_url": "https://api.modelbest.cn/v1",
+    "model": "MiniCPM-V-4.7-1B",
+    "api_key": "",
+    "timeout_seconds": 90
+  },
+  "case_defaults": {
+    "platform": "Amazon",
+    "market": "United States",
+    "order_id": "DEMO-20261213-001",
+    "sku": "PINE-FAN-BLK",
+    "product_name": "Portable rechargeable fan",
+    "output_language": "English"
+  },
+  "storage": {
+    "case_root": "/root/pineproof/cases"
+  }
+}
+

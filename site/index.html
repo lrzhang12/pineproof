@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PineProof turns return evidence into a review-ready cross-border dispute pack in 30 seconds.">
+  <title>PineProof — AI 跨境退货取证助手</title>
+  <style>
+    :root {
+      --bg: #061016;
+      --bg-2: #0a1921;
+      --panel: #0e222b;
+      --panel-2: #122c35;
+      --line: rgba(196, 255, 224, .15);
+      --text: #effff7;
+      --muted: #9fbab0;
+      --mint: #58f2a7;
+      --mint-2: #1bc77c;
+      --amber: #ffc95c;
+      --red: #ff7474;
+      --blue: #70b9ff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 4%, rgba(88, 242, 167, .12), transparent 28rem),
+        radial-gradient(circle at 92% 20%, rgba(112, 185, 255, .1), transparent 26rem),
+        var(--bg);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(6, 16, 22, .82);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.02em; }
+    .brand img { width: 38px; height: 38px; border-radius: 11px; }
+    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 46px; padding: 0 19px; border-radius: 13px;
+      border: 1px solid var(--line); background: rgba(255,255,255,.035);
+      color: var(--text); font-weight: 700; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .nav-cta:hover, .button:hover { transform: translateY(-1px); background: rgba(255,255,255,.075); border-color: rgba(196,255,224,.3); }
+    .nav-cta { min-height: 40px; padding: 0 15px; font-size: 14px; }
+    .button.primary {
+      color: #03110b; border-color: transparent;
+      background: linear-gradient(135deg, var(--mint), #8dffd0);
+      box-shadow: 0 12px 36px rgba(88,242,167,.2);
+    }
+    .button.primary:hover { background: linear-gradient(135deg, #7affc3, var(--mint)); }
+    .hero { padding: 82px 0 62px; }
+    .hero-grid {
+      display: grid; grid-template-columns: minmax(0, 1.16fr) minmax(330px, .84fr);
+      align-items: center; gap: 66px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px;
+      color: var(--mint); text-transform: uppercase; letter-spacing: .13em;
+      font-size: 12px; font-weight: 800;
+    }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: var(--mint); }
+    h1 {
+      margin: 20px 0 22px; max-width: 760px;
+      font-size: clamp(46px, 6.5vw, 82px); line-height: .98; letter-spacing: -.055em;
+    }
+    .grad { color: var(--mint); }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: clamp(17px, 2vw, 20px); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .proof-row { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 38px; }
+    .proof { min-width: 118px; }
+    .proof strong { display: block; font-size: 25px; letter-spacing: -.03em; }
+    .proof span { color: var(--muted); font-size: 13px; }
+    .device-wrap { position: relative; display: grid; place-items: center; min-height: 570px; }
+    .device-wrap::before {
+      content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(88,242,167,.19), transparent 67%);
+      filter: blur(8px);
+    }
+    .device {
+      position: relative; width: 308px; min-height: 510px; padding: 18px;
+      border: 1px solid rgba(196,255,224,.25); border-radius: 36px;
+      background: linear-gradient(160deg, #17303a, #08151c 70%);
+      box-shadow: var(--shadow), inset 0 0 0 5px rgba(0,0,0,.27);
+      transform: rotate(2.4deg);
+    }
+    .device::after {
+      content: ""; position: absolute; top: 11px; left: 50%; width: 48px; height: 5px;
+      border-radius: 5px; background: rgba(255,255,255,.15); transform: translateX(-50%);
+    }
+    .screen {
+      min-height: 470px; padding: 20px 18px; border-radius: 24px; overflow: hidden;
+      background: #071116; border: 1px solid rgba(255,255,255,.06);
+    }
+    .screen-top { display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .live { color: var(--mint); display: flex; align-items: center; gap: 6px; }
+    .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px var(--mint); }
+    .screen h3 { margin: 22px 0 4px; font-size: 25px; letter-spacing: -.04em; }
+    .screen-sub { color: var(--muted); font-size: 12px; }
+    .scan {
+      position: relative; height: 154px; margin: 20px 0 18px; border-radius: 16px; overflow: hidden;
+      background:
+        linear-gradient(90deg, transparent 49%, rgba(88,242,167,.08) 50%, transparent 51%),
+        linear-gradient(transparent 49%, rgba(88,242,167,.08) 50%, transparent 51%),
+        radial-gradient(circle at 52% 45%, rgba(88,242,167,.18), transparent 34%),
+        #0b1b22;
+      background-size: 26px 26px, 26px 26px, auto, auto;
+      border: 1px solid rgba(88,242,167,.2);
+    }
+    .product {
+      position: absolute; left: 50%; top: 50%; width: 84px; height: 66px;
+      border: 2px solid var(--mint); border-radius: 13px 13px 18px 18px;
+      background: linear-gradient(145deg, rgba(88,242,167,.26), rgba(88,242,167,.04));
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 30px rgba(88,242,167,.15);
+    }
+    .product::before { content: ""; position: absolute; inset: 10px 18px 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,.42); }
+    .product::after { content: ""; position: absolute; right: -16px; top: 27px; width: 14px; height: 4px; background: var(--mint); border-radius: 3px; }
+    .scan-line {
+      position: absolute; left: 6%; right: 6%; height: 2px; top: 18%;
+      background: linear-gradient(90deg, transparent, var(--mint), transparent);
+      box-shadow: 0 0 16px var(--mint); animation: scan 2.8s ease-in-out infinite alternate;
+    }
+    @keyframes scan { to { top: 84%; } }
+    .score-row { display: flex; align-items: center; gap: 14px; }
+    .score-ring {
+      width: 72px; height: 72px; flex: 0 0 72px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 22px; font-weight: 800;
+      background: conic-gradient(var(--mint) 0 88%, rgba(255,255,255,.08) 88% 100%);
+      position: relative;
+    }
+    .score-ring::after { content: ""; position: absolute; inset: 7px; background: #071116; border-radius: 50%; }
+    .score-ring span { position: relative; z-index: 1; }
+    .score-copy strong { display: block; font-size: 15px; }
+    .score-copy span { color: var(--muted); font-size: 11px; }
+    .mini-report { display: grid; gap: 8px; margin-top: 16px; }
+    .mini-line { height: 9px; border-radius: 6px; background: rgba(255,255,255,.08); }
+    .mini-line:nth-child(1) { width: 93%; background: rgba(88,242,167,.25); }
+    .mini-line:nth-child(2) { width: 72%; }
+    .mini-line:nth-child(3) { width: 84%; }
+    .section { padding: 74px 0; border-top: 1px solid var(--line); }
+    .section-head { display: grid; grid-template-columns: 1fr .85fr; gap: 44px; align-items: end; margin-bottom: 34px; }
+    .section-kicker { color: var(--mint); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { margin: 10px 0 0; font-size: clamp(32px, 4.2vw, 52px); line-height: 1.05; letter-spacing: -.045em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .metric { padding: 26px; border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.035), transparent); }
+    .metric strong { display: block; font-size: 40px; letter-spacing: -.05em; }
+    .metric span { color: var(--muted); }
+    .workflow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .workflow-step { min-height: 210px; padding: 26px; background: var(--bg-2); }
+    .step-no { display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 34px; border-radius: 10px; background: rgba(88,242,167,.12); color: var(--mint); font-weight: 800; }
+    .workflow-step h3 { margin: 0 0 8px; font-size: 18px; }
+    .workflow-step p { margin: 0; color: var(--muted); font-size: 14px; }
+    .demo-shell {
+      display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      gap: 22px; padding: 22px; border: 1px solid var(--line); border-radius: 28px;
+      background: linear-gradient(145deg, rgba(17,43,53,.88), rgba(6,16,22,.92));
+      box-shadow: var(--shadow);
+    }
+    .demo-panel { padding: 25px; border-radius: 18px; background: rgba(5,14,19,.66); border: 1px solid rgba(255,255,255,.07); }
+    .demo-label { color: var(--mint); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; }
+    .issue-grid { display: grid; gap: 9px; margin: 19px 0; }
+    .issue {
+      width: 100%; padding: 15px 16px; display: flex; justify-content: space-between;
+      border-radius: 13px; border: 1px solid var(--line); color: var(--text);
+      background: transparent; cursor: pointer; text-align: left;
+    }
+    .issue:hover, .issue.active { border-color: var(--mint); background: rgba(88,242,167,.08); }
+    .issue span:last-child { color: var(--muted); }
+    .evidence-list { display: grid; gap: 9px; margin: 18px 0; }
+    .evidence-item {
+      display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 11px;
+      min-height: 56px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 13px;
+    }
+    .evidence-item.done { border-color: rgba(88,242,167,.38); background: rgba(88,242,167,.055); }
+    .evidence-icon { display: grid; place-items: center; width: 27px; height: 27px; border-radius: 8px; background: rgba(255,255,255,.06); color: var(--muted); font-size: 12px; }
+    .evidence-item.done .evidence-icon { color: #04130c; background: var(--mint); }
+    .evidence-name { font-size: 13px; }
+    .evidence-name small { display: block; color: var(--muted); font-size: 11px; }
+    .capture {
+      border: 1px solid var(--line); background: transparent; color: var(--text);
+      padding: 7px 10px; border-radius: 9px; font-size: 11px; cursor: pointer;
+    }
+    .capture:hover { border-color: var(--mint); }
+    .evidence-item.done .capture { color: var(--mint); border-color: transparent; background: rgba(88,242,167,.08); }
+    .progress { height: 7px; margin: 16px 0 18px; border-radius: 20px; overflow: hidden; background: rgba(255,255,255,.07); }
+    .progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--mint-2), var(--mint)); transition: width .35s ease; }
+    .result-card { min-height: 380px; display: flex; flex-direction: column; justify-content: center; }
+    .result-empty { color: var(--muted); text-align: center; }
+    .result-empty strong { display: block; color: var(--text); font-size: 19px; margin-bottom: 8px; }
+    .result-content[hidden], .result-empty[hidden] { display: none; }
+    .result-top { display: flex; gap: 18px; align-items: center; margin-bottom: 18px; }
+    .result-score { width: 86px; height: 86px; flex: 0 0 86px; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--mint) 0 88%, rgba(255,255,255,.08) 88%); position: relative; font-weight: 800; font-size: 25px; }
+    .result-score::after { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: #0b1920; }
+    .result-score span { position: relative; z-index: 1; }
+    .result-meta strong { display: block; font-size: 18px; }
+    .result-meta span { color: var(--muted); font-size: 12px; }
+    .result-block { padding: 13px 0; border-top: 1px solid var(--line); }
+    .result-block b { display: block; margin-bottom: 4px; font-size: 12px; color: var(--mint); text-transform: uppercase; letter-spacing: .08em; }
+    .result-block p { margin: 0; color: var(--muted); font-size: 13px; }
+    .result-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .spinner { width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(0,0,0,.22); border-top-color: #04120b; animation: spin .7s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .code-shell { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #071219; }
+    .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 15px; border-bottom: 1px solid var(--line); background: rgba(255,255,255,.025); }
+    .code-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .code-tab { border: 0; border-radius: 8px; padding: 7px 11px; color: var(--muted); background: transparent; cursor: pointer; font-size: 12px; }
+    .code-tab.active { color: var(--text); background: rgba(255,255,255,.08); }
+    .copy { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 8px; padding: 7px 10px; cursor: pointer; font-size: 12px; }
+    pre { margin: 0; padding: 24px; overflow: auto; color: #c8ffdf; font: 13px/1.72 "Cascadia Code", Consolas, monospace; tab-size: 2; }
+    .code-panel[hidden] { display: none; }
+    .arch { display: grid; grid-template-columns: 1fr 1.25fr 1fr; align-items: center; gap: 22px; }
+    .arch-col { display: grid; gap: 12px; }
+    .arch-node { padding: 18px; border: 1px solid var(--line); border-radius: 15px; background: rgba(255,255,255,.025); }
+    .arch-node strong { display: block; margin-bottom: 3px; }
+    .arch-node span { color: var(--muted); font-size: 12px; }
+    .arch-core { padding: 28px; border: 1px solid rgba(88,242,167,.38); border-radius: 20px; background: rgba(88,242,167,.07); box-shadow: inset 0 0 60px rgba(88,242,167,.04); }
+    .arch-core h3 { margin: 0 0 6px; font-size: 24px; }
+    .arch-core p { margin: 0; color: var(--muted); font-size: 14px; }
+    .cta {
+      margin: 70px 0; padding: 54px; border-radius: 28px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(88,242,167,.18), rgba(112,185,255,.08));
+      border: 1px solid rgba(88,242,167,.3);
+    }
+    .cta::after { content: ""; position: absolute; width: 330px; height: 330px; right: -90px; top: -140px; border-radius: 50%; background: rgba(88,242,167,.14); filter: blur(20px); }
+    .cta h2 { max-width: 700px; position: relative; z-index: 1; }
+    .cta p { max-width: 650px; color: var(--muted); position: relative; z-index: 1; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 42px; color: var(--muted); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .toast { position: fixed; right: 24px; bottom: 24px; z-index: 50; padding: 12px 16px; border-radius: 12px; color: #03110b; background: var(--mint); font-weight: 700; transform: translateY(80px); opacity: 0; transition: .25s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    @media (max-width: 900px) {
+      .hero-grid, .section-head, .demo-shell, .arch { grid-template-columns: 1fr; }
+      .device-wrap { min-height: 520px; }
+      .workflow { grid-template-columns: repeat(2, 1fr); }
+      .section-head p { max-width: 680px; }
+      .arch { gap: 14px; }
+      .arch-col { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 26px, 1180px); }
+      .nav-links { display: none; }
+      .hero { padding-top: 58px; }
+      h1 { font-size: clamp(44px, 14vw, 68px); }
+      .metric-grid, .workflow { grid-template-columns: 1fr; }
+      .metric { padding: 20px 0; }
+      .demo-shell { padding: 12px; }
+      .demo-panel { padding: 18px; }
+      .device { width: 270px; }
+      .device-wrap::before { width: 330px; height: 330px; }
+      .cta { padding: 32px 23px; }
+      .arch-col { grid-template-columns: 1fr; }
+      pre { padding: 18px; font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="主导航">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="PineProof 首页">
+        <img src="icon.png" alt="">
+        <span>PineProof</span>
+      </a>
+      <div class="nav-links">
+        <a href="#problem">为什么</a>
+        <a href="#demo">交互演示</a>
+        <a href="#code">代码</a>
+        <a href="#architecture">架构</a>
+      </div>
+      <a class="nav-cta" href="#demo">开始演示 →</a>
+    </div>
+  </nav>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">PineaCam Hackathon · Cross-border AI</div>
+          <h1>退货取证，从 <span class="grad">20 分钟</span> 到 30 秒。</h1>
+          <p class="hero-copy">PineProof 用松果 CAM 引导卖家拍齐四个证据角度，理解可见问题、提取订单标签，并生成一份可人工复核的多语种跨境申诉包。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#demo">运行交互演示</a>
+            <a class="button" href="downloads/PineProof-code.zip" download>下载完整代码</a>
+          </div>
+          <div class="proof-row" aria-label="项目关键数据">
+            <div class="proof"><strong>4</strong><span>标准证据角度</span></div>
+            <div class="proof"><strong>1</strong><span>多模态取证流程</span></div>
+            <div class="proof"><strong>100%</strong><span>原始照片本地保留</span></div>
+          </div>
+        </div>
+        <div class="device-wrap" aria-label="PineProof 设备界面预览">
+          <div class="device">
+            <div class="screen">
+              <div class="screen-top"><span>PineProof</span><span class="live">LIVE</span></div>
+              <h3>Evidence pack ready</h3>
+              <div class="screen-sub">Case PP-20261213-104056</div>
+              <div class="scan" aria-hidden="true">
+                <div class="product"></div>
+                <div class="scan-line"></div>
+              </div>
+              <div class="score-row">
+                <div class="score-ring"><span>88</span></div>
+                <div class="score-copy">
+                  <strong>Evidence quality</strong>
+                  <span>Label matched · 4 angles complete</span>
+                </div>
+              </div>
+              <div class="mini-report" aria-hidden="true">
+                <div class="mini-line"></div>
+                <div class="mini-line"></div>
+                <div class="mini-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">The costly gap</div>
+            <h2>退款很快，证据很难。</h2>
+          </div>
+          <p>跨境卖家面对的不是一次退款，而是平台申诉时限、语言、照片规范和证据可信度。PineProof 把最容易出错的现场采集变成结构化流程。</p>
+        </div>
+        <div class="metric-grid">
+          <div class="metric"><strong>20 min</strong><span>人工整理一单退货证据的常见耗时</span></div>
+          <div class="metric"><strong>4 shots</strong><span>标签、全景、问题特写、配件缺失证明</span></div>
+          <div class="metric"><strong>1 review</strong><span>AI 只组织证据，人工确认后才可提交</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">One repeatable flow</div>
+            <h2>每一步都产出证据。</h2>
+          </div>
+          <p>不是把一段聊天包装成产品，而是从物理拍摄、视觉理解到本地报告，形成完整闭环。</p>
+        </div>
+        <div class="workflow">
+          <article class="workflow-step"><div class="step-no">01</div><h3>选择问题</h3><p>破损、错货或缺少配件。流程随问题类型切换，避免无关照片。</p></article>
+          <article class="workflow-step"><div class="step-no">02</div><h3>引导拍摄</h3><p>摄像头保持开启完成四个角度，全部拍完后立即关闭再请求模型。</p></article>
+          <article class="workflow-step"><div class="step-no">03</div><h3>多模态分析</h3><p>MiniCPM-V 识别可见问题、订单标签文字和证据缺口，不推断买家行为。</p></article>
+          <article class="workflow-step"><div class="step-no">04</div><h3>生成申诉包</h3><p>保存原图、SHA-256、JSON 和 Markdown，并输出平台理由与英文草稿。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Interactive demo</div>
+            <h2>亲手走完一次取证。</h2>
+          </div>
+          <p>这是浏览器中的确定性交互演示，内容使用真实产品流程和示例数据；它不是实时模型调用。</p>
+        </div>
+        <div class="demo-shell">
+          <div class="demo-panel">
+            <div class="demo-label">Step 1 · Select issue</div>
+            <div class="issue-grid" role="group" aria-label="选择退货问题">
+              <button class="issue active" data-issue="Damaged item" type="button"><span>破损商品</span><span>Damaged</span></button>
+              <button class="issue" data-issue="Wrong item" type="button"><span>货不对板</span><span>Wrong item</span></button>
+              <button class="issue" data-issue="Missing parts" type="button"><span>缺少配件</span><span>Missing parts</span></button>
+            </div>
+            <div class="demo-label">Step 2 · Capture evidence</div>
+            <div class="evidence-list" id="evidenceList">
+              <div class="evidence-item"><div class="evidence-icon">1</div><div class="evidence-name">Shipping label<small>订单号与 SKU</small></div><button class="capture" type="button">拍摄</button></div>
+              <div class="evidence-item"><div class="evidence-icon">2</div><div class="evidence-name">Product overview<small>商品与包装全景</small></div><button class="capture" type="button">拍摄</button></div>
+              <div class="evidence-item"><div class="evidence-icon">3</div><div class="evidence-name">Issue close-up<small>问题特写</small></div><button class="capture" type="button">拍摄</button></div>
+              <div class="evidence-item"><div class="evidence-icon">4</div><div class="evidence-name">Accessories<small>全部配件平铺</small></div><button class="capture" type="button">拍摄</button></div>
+            </div>
+            <div class="progress" aria-label="取证进度"><i id="demoProgress"></i></div>
+            <button class="button primary" id="generateDemo" type="button" disabled style="width:100%">先拍齐 4 个角度</button>
+          </div>
+          <div class="demo-panel result-card" aria-live="polite">
+            <div class="result-empty" id="resultEmpty"><strong>等待证据</strong>完成左侧四个角度后生成申诉包。</div>
+            <div class="result-content" id="resultContent" hidden>
+              <div class="result-top">
+                <div class="result-score"><span>88</span></div>
+                <div class="result-meta"><strong id="resultIssue">Damaged item</strong><span>PP-20261213-104056 · Label confidence high</span></div>
+              </div>
+              <div class="result-block"><b>Detected label</b><p>ORDER: A19-8842 · SKU: PINE-FAN-BLK</p></div>
+              <div class="result-block"><b>Visual finding</b><p id="findingText">A visible crack is present on the lower-right corner of the product housing.</p></div>
+              <div class="result-block"><b>Platform reason</b><p id="reasonText">Item arrived damaged. Four timestamped photos document the affected area.</p></div>
+              <div class="result-block"><b>English claim draft</b><p>Please review the attached timestamped evidence. The photos show the item condition and order label for verification.</p></div>
+              <div class="result-actions">
+                <button class="button" type="button" id="resetDemo">重新演示</button>
+                <a class="button primary" href="downloads/PineProof-code.zip" download>查看完整源码</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="code">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Built on PineaCam</div>
+            <h2>真硬件，真代码。</h2>
+          </div>
+          <p>MaixPy 负责拍摄与触摸 UI，Python 标准库处理模型请求和报告。所有原始照片留在板上，不依赖外部后端。</p>
+        </div>
+        <div class="code-shell">
+          <div class="code-bar">
+            <div class="code-tabs" role="tablist" aria-label="代码示例">
+              <button class="code-tab active" type="button" data-code="vision" role="tab" aria-selected="true">vision.py</button>
+              <button class="code-tab" type="button" data-code="board" role="tab" aria-selected="false">main.py</button>
+              <button class="code-tab" type="button" data-code="report" role="tab" aria-selected="false">report.py</button>
+            </div>
+            <button class="copy" id="copyCode" type="button">复制代码</button>
+          </div>
+          <pre class="code-panel" data-panel="vision"><code>content = [{
+    "type": "text",
+    "text": ANALYSIS_PROMPT.format(context=order_context)
+}]
+
+for path in case["image_paths"]:
+    content.append({
+        "type": "image_url",
+        "image_url": {"url": to_data_url(path)}
+    })
+
+response = request(
+    base_url + "/chat/completions",
+    model="MiniCPM-V-4.7-1B",
+    messages=[{"role": "user", "content": content}]
+)
+
+analysis = normalize_analysis(
+    extract_json_object(response),
+    issue_code=case["issue_code"]
+)</code></pre>
+          <pre class="code-panel" data-panel="board" hidden><code>try:
+    cam = camera.Camera(640, 480)
+    for index, step in enumerate(CAPTURE_STEPS):
+        frame = guide_and_capture(cam, step)
+        case.add_capture(index, frame.to_jpeg(90).to_bytes())
+finally:
+    cam.close()  # Close before requesting the model.
+
+analysis = analyze_with_model(case.snapshot(), config)
+finished = case.finish(analysis)
+show_multipage_report(finished["report"])</code></pre>
+          <pre class="code-panel" data-panel="report" hidden><code>report = {
+    "case": {
+        "id": case["case_id"],
+        "issue": issue["title"],
+        "order_id": metadata["order_id"],
+        "sku": metadata["sku"],
+    },
+    "analysis": analysis,
+    "captures": captures_with_sha256,
+    "review_required": True,
+    "notice": (
+        "AI-assisted evidence organization only. "
+        "A human must verify every fact."
+    ),
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">System design</div>
+            <h2>设备是取证台，不是聊天框。</h2>
+          </div>
+          <p>拍摄、理解、留证、复核四个阶段职责清晰；网络中断时仍保存原始证据并生成离线兜底报告。</p>
+        </div>
+        <div class="arch">
+          <div class="arch-col">
+            <div class="arch-node"><strong>Camera</strong><span>四角度引导</span></div>
+            <div class="arch-node"><strong>Touchscreen</strong><span>问题选择与拍摄</span></div>
+          </div>
+          <div class="arch-core">
+            <h3>PineProof on MaixCAM2</h3>
+            <p>MaixPy + PineaCam · Ubuntu 22.04 · 447 MB RAM</p>
+            <div class="workflow" style="grid-template-columns:1fr 1fr;margin-top:20px">
+              <div style="padding:15px;background:rgba(0,0,0,.16)"><strong>Local evidence</strong><br><span>JPEG · SHA-256 · JSON · Markdown</span></div>
+              <div style="padding:15px;background:rgba(0,0,0,.16)"><strong>Human review</strong><br><span>No automated dispute submission</span></div>
+            </div>
+          </div>
+          <div class="arch-col">
+            <div class="arch-node"><strong>MiniCPM-V 4.7</strong><span>视觉理解 + 标签读取</span></div>
+            <div class="arch-node"><strong>MAP API</strong><span>OpenAI-compatible</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <section class="cta">
+        <div class="section-kicker">30 seconds. One clear case.</div>
+        <h2>让每一张退货照片，都成为可用证据。</h2>
+        <p>运行交互演示，或下载完整 MaixPy 应用、测试和演示脚本。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#demo">运行演示</a>
+          <a class="button" href="downloads/PineProof-code.zip" download>下载源码 ZIP</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>PineProof · PineaCam Hackathon Build</span>
+      <span>MiniCPM-V 4.7 · MaixCAM2 · MaixPy 4.12.6</span>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status">已复制</div>
+
+  <script>
+    const issues = {
+      "Damaged item": {
+        finding: "A visible crack is present on the lower-right corner of the product housing.",
+        reason: "Item arrived damaged. Four timestamped photos document the affected area."
+      },
+      "Wrong item": {
+        finding: "The product color and model markings do not match the configured order context.",
+        reason: "The received product does not match the ordered SKU shown on the shipping label."
+      },
+      "Missing parts": {
+        finding: "One accessory slot in the opened package is visibly empty while the others are occupied.",
+        reason: "The shipment is missing an included accessory. Four angles document the contents."
+      }
+    };
+
+    let selectedIssue = "Damaged item";
+    let captured = 0;
+    const items = [...document.querySelectorAll(".evidence-item")];
+    const issueButtons = [...document.querySelectorAll(".issue")];
+    const generateButton = document.getElementById("generateDemo");
+    const progress = document.getElementById("demoProgress");
+    const resultEmpty = document.getElementById("resultEmpty");
+    const resultContent = document.getElementById("resultContent");
+    const toast = document.getElementById("toast");
+
+    function showToast(text) {
+      toast.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove("show"), 1700);
+    }
+
+    issueButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedIssue = button.dataset.issue;
+        issueButtons.forEach((item) => item.classList.toggle("active", item === button));
+        resetDemo();
+      });
+    });
+
+    items.forEach((item) => {
+      item.querySelector(".capture").addEventListener("click", () => {
+        if (item.classList.contains("done")) return;
+        item.classList.add("done");
+        item.querySelector(".capture").textContent = "已拍";
+        item.querySelector(".evidence-icon").textContent = "✓";
+        captured += 1;
+        progress.style.width = (captured * 25) + "%";
+        generateButton.disabled = captured < 4;
+        generateButton.textContent = captured < 4 ? `还需 ${4 - captured} 个角度` : "生成证据包";
+      });
+    });
+
+    generateButton.addEventListener("click", () => {
+      if (captured < 4) return;
+      generateButton.disabled = true;
+      generateButton.innerHTML = '<span class="spinner" aria-hidden="true"></span> 正在整理证据...';
+      setTimeout(() => {
+        const data = issues[selectedIssue];
+        document.getElementById("resultIssue").textContent = selectedIssue;
+        document.getElementById("findingText").textContent = data.finding;
+        document.getElementById("reasonText").textContent = data.reason;
+        resultEmpty.hidden = true;
+        resultContent.hidden = false;
+        generateButton.textContent = "证据包已生成";
+      }, 1250);
+    });
+
+    function resetDemo() {
+      captured = 0;
+      progress.style.width = "0%";
+      items.forEach((item) => {
+        item.classList.remove("done");
+        item.querySelector(".capture").textContent = "拍摄";
+        item.querySelector(".evidence-icon").textContent = [...items].indexOf(item) + 1;
+      });
+      generateButton.disabled = true;
+      generateButton.textContent = "先拍齐 4 个角度";
+      resultEmpty.hidden = false;
+      resultContent.hidden = true;
+    }
+
+    document.getElementById("resetDemo").addEventListener("click", resetDemo);
+
+    const codeTabs = [...document.querySelectorAll(".code-tab")];
+    const codePanels = [...document.querySelectorAll(".code-panel")];
+    codeTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        codeTabs.forEach((item) => {
+          const active = item === tab;
+          item.classList.toggle("active", active);
+          item.setAttribute("aria-selected", String(active));
+        });
+        codePanels.forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tab.dataset.code;
+        });
+      });
+    });
+
+    document.getElementById("copyCode").addEventListener("click", async () => {
+      const panel = codePanels.find((item) => !item.hidden);
+      try {
+        await navigator.clipboard.writeText(panel.innerText);
+        showToast("代码已复制");
+      } catch {
+        showToast("请选中代码后复制");
+      }
+    });
+  </script>
+</body>
+</html>
